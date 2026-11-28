@@ -18,7 +18,7 @@ state_to_st <- function(x){
 
 "%!in%" <- Negate("%in%")
 
-# Load Measles Data ----
+# Load CSSE Measles Data ----
 
 measles_data <- read.csv("https://raw.githubusercontent.com/CSSEGISandData/measles_data/refs/heads/main/measles_county_all_updates_detailed.csv")
 
