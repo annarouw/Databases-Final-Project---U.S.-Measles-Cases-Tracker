@@ -7,6 +7,9 @@ library(sf)
 library(slider)
 library(dplyr)
 library(datasets)
+library(arrow)
+library(sfarrow)
+library(geoarrow)
 
 options(tigris_use_cache = TRUE)
 
@@ -78,13 +81,18 @@ measles_county_data <- measles_county_data |>
 
 ### Add geometry
 
-counties <- counties(year = 2025, cb = FALSE) |>
+counties <- counties(year = 2025, cb = TRUE) |>
   mutate(GEOID = ifelse(nchar(GEOID) == 4, paste0("0", GEOID), GEOID)) |>
   filter(GEOID %in% measles_county_data$location_id) |>
   select(GEOID, geometry)
 
-measles_county_data <- measles_county_data |>
-  left_join(counties, by = c("location_id" = "GEOID"))
+counties <- counties |>
+  st_transform(5070) |>
+  st_simplify(
+    dTolerance = 100,
+    preserveTopology = TRUE
+  ) |>
+  st_transform(4326)
 
 ### Add state name
 
@@ -160,12 +168,17 @@ measles_state_data <- measles_state_data |>
 
 ### Add geometry
 
-states <- states(year = 2025, cb = FALSE) |>
+states <- states(year = 2025, cb = TRUE) |>
   filter(GEOID %in% measles_state_data$location_id) |>
   select(GEOID, geometry)
 
-measles_state_data <- measles_state_data |>
-  left_join(states, by = c("location_id" = "GEOID"))
+states <- states |>
+  st_transform(5070) |>
+  st_simplify(
+    dTolerance = 100,
+    preserveTopology = TRUE
+  ) |>
+  st_transform(4326)
 
 ### Add state name
 
@@ -174,8 +187,32 @@ measles_state_data <- measles_state_data |>
 
 # Join Data ----
 
-measles_data_clean <- rbind(measles_county_data, measles_county_data)
+measles_combined_data <- rbind(measles_county_data, measles_county_data)
 
+# Save Data ----
+## Measles Cases
+### Counties
+write.csv(measles_county_data, "measles_county_data.csv", row.names = FALSE)
 
+### States
+write.csv(measles_state_data, "measles_state_data.csv", row.names = FALSE)
+
+### Combined
+write.csv(measles_combined_data, "measles_combined_data.csv", row.names = FALSE)
+
+## Geometries
+### Counties
+sfarrow::st_write_parquet(
+  obj = counties,
+  dsn = "counties.parquet",
+  compression = "zstd"
+)
+
+### States
+sfarrow::st_write_parquet(
+  obj = states,
+  dsn = "states.parquet",
+  compression = "zstd"
+)
 
 
