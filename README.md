@@ -15,3 +15,11 @@ A basic rundown of my workflow was:
 6. Visualize data and present trends in ArcGIS Online.
 7. Document workflow in GitHub.
 
+## Layers
+In terms of my layers, I used the following tools for each of the relevant capabilities:
+- Data provider layer: GitHub
+- Integration layer: RStudio
+- Database layer: Supabase
+- Analytical layer: RStudio
+- Presentation layer: ArcGIS Online
+
