@@ -23,3 +23,7 @@ In terms of my layers, I used the following tools for each of the relevant capab
 - Analytical layer: RStudio
 - Presentation layer: ArcGIS Online
 
+# Areas for Future Improvement
+- Automation through GitHub Actions
+- Enhanced visual presentation and user interactivity
+
