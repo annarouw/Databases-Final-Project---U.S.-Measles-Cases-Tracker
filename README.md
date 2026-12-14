@@ -26,4 +26,5 @@ In terms of my layers, I used the following tools for each of the relevant capab
 # Areas for Future Improvement
 - Automation through GitHub Actions
 - Enhanced visual presentation and user interactivity
+- Improved data size and storage options (often ran into memory issues)
 
